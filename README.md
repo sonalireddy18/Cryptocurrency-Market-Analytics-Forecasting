@@ -12,6 +12,11 @@ Users can select a cryptocurrency and choose a forecast horizon of **1–30 days
 
 ---
 
+## Output Screenshots
+![Dashboard](screenshots/dashboard.png)
+![statistics](screenshots/statistics.png)
+
+---
 ## Features
 
 * 📊 **Real-time cryptocurrency market data**
@@ -394,10 +399,6 @@ The application uses Streamlit caching for frequently retrieved data such as the
 This reduces unnecessary external API requests during repeated interactions.
 
 ---
-
-## Output Screenshots
-![Dashboard](screenshots/dashboard.png)
-![statistics](screenshots/statistics.png)
 
 ## Future Improvements
 
