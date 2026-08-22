@@ -1,4 +1,4 @@
-# CryptoPulse AI 📈
+# CryptoPulse AI 
 
 ## Overview
 
