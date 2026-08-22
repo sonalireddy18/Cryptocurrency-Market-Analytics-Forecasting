@@ -1,181 +1,127 @@
-# CryptoPulse AI 
+# 📊 Crypto Market Analytics & Moving Average Dashboard
 
 ## Overview
 
-**CryptoPulse AI** is a Streamlit-based cryptocurrency analysis dashboard that combines historical market data, sentiment analysis, technical indicators, and AI-based forecasting.
+**Crypto Market Analytics & Moving Average Dashboard** is an interactive Streamlit application for analyzing cryptocurrency price movements using historical market data.
 
-The application fetches cryptocurrency prices in USD, converts them to INR, analyzes recent cryptocurrency news using sentiment analysis, and uses Facebook Prophet to generate short-term price forecasts.
+The dashboard fetches cryptocurrency data using **Yahoo Finance (`yfinance`)**, converts USD-denominated prices into **Indian Rupees (INR)** using the latest USD/INR exchange rate, calculates short- and long-term **Simple Moving Averages (SMA)**, and provides an interactive Plotly visualization.
 
-Users can select a cryptocurrency and choose a forecast horizon of **1–30 days** through an interactive dashboard.
-
-> **Note:** The predictions are for educational and analytical purposes only and should not be considered financial advice.
+Users can select different cryptocurrencies, timeframes, and moving-average windows to explore market trends and historical price behavior.
 
 ---
 
-## Output Screenshots
-![Dashboard](screenshots/dashboard.png)
-![statistics](screenshots/statistics.png)
-
----
 ## Features
 
-* 📊 **Real-time cryptocurrency market data**
+* 📈 Interactive cryptocurrency price charts
+* 🪙 Supports multiple cryptocurrencies:
 
-  * Fetches historical data using `yfinance`
-  * Supports:
-
-    * Bitcoin (BTC)
-    * Ethereum (ETH)
-    * Dogecoin (DOGE)
-    * XRP
-
-* 🇮🇳 **INR price conversion**
-
-  * Automatically retrieves the USD/INR exchange rate
-  * Displays cryptocurrency prices in Indian Rupees
-
-* 📰 **News sentiment analysis**
-
-  * Retrieves recent cryptocurrency news
-  * Uses TextBlob to calculate sentiment polarity
-
-* 📈 **Technical indicator**
-
-  * Calculates the **20-day Simple Moving Average (SMA)**
-
-* 🟢 **Market signal**
-
-  * Generates:
-
-    * Strong Buy
-    * Hold
-    * Strong Sell
-  * Based on price relative to SMA and news sentiment
-
-* 😨 **Fear & Greed Index**
-
-  * Converts the sentiment score into a 0–100 scale
-  * Displays the result using an interactive gauge
-
-* 🤖 **AI price forecasting**
-
-  * Uses Facebook Prophet
-  * Allows forecasting from 1 to 30 days
-
-* 📉 **Interactive visualizations**
-
-  * Historical price chart
-  * Predicted price chart
-  * Prediction breakdown with upper and lower bounds
+  * Bitcoin (BTC)
+  * Ethereum (ETH)
+  * Solana (SOL)
+  * Dogecoin (DOGE)
+    
+*  Automatic USD-to-INR price conversion
+*  Short-term and long-term Simple Moving Averages
+* 🟢/🔴 Bullish or bearish trend indication based on SMA relationship
+*  Current cryptocurrency price in INR
+*  Period high and low price metrics
+*  Daily percentage price change
+*  Interactive Plotly charts with hover information
+*  Expandable historical data table
+* ⚡ Cached data fetching for improved performance
+*  Sidebar controls for asset, timeframe, and SMA configuration
 
 ---
 
 ## Tech Stack
 
-| Technology | Purpose                               |
-| ---------- | ------------------------------------- |
-| Python     | Core programming language             |
-| Streamlit  | Interactive web dashboard             |
-| yfinance   | Cryptocurrency and exchange-rate data |
-| Pandas     | Data processing and manipulation      |
-| Prophet    | Time-series forecasting               |
-| TextBlob   | News sentiment analysis               |
-| Plotly     | Interactive charts and gauges         |
+| Technology    | Purpose                                 |
+| ------------- | --------------------------------------- |
+| **Python**    | Core programming language               |
+| **Streamlit** | Interactive dashboard and UI            |
+| **yfinance**  | Cryptocurrency and currency-market data |
+| **Pandas**    | Data processing and calculations        |
+| **Plotly**    | Interactive financial visualizations    |
 
 ---
 
 ## Architecture / How It Works
 
-The application follows this general pipeline:
+The application follows a simple data-processing and visualization pipeline:
 
 ```text
-User
-  │
-  ▼
-Streamlit Dashboard
-  │
-  ├──────────────► Select Cryptocurrency
-  │
-  ├──────────────► Select Forecast Horizon
-  │
-  ▼
-Yahoo Finance
-  │
-  ├── Cryptocurrency Price Data
-  ├── USD/INR Exchange Rate
-  └── Cryptocurrency News
-  │
-  ├──────────────────────┐
-  ▼                      ▼
-Price Analysis       Sentiment Analysis
-  │                      │
-  ├── Current Price      └── TextBlob
-  └── 20-Day SMA              │
-  │                           ▼
-  └──────────────┬──── Sentiment Score
-                 │
-                 ▼
-           Trading Signal
-                 │
-                 ▼
-        Prophet Forecast Model
-                 │
-                 ▼
-          Predicted Prices
-                 │
-                 ▼
-         Streamlit Dashboard
+User Input
+    │
+    ├── Cryptocurrency
+    ├── Timeframe
+    ├── Short SMA Window
+    └── Long SMA Window
+          │
+          ▼
+    Yahoo Finance
+          │
+          ├── Cryptocurrency Historical Data
+          └── USD/INR Exchange Rate
+          │
+          ▼
+    Data Processing
+          │
+          ├── USD → INR Conversion
+          ├── Short SMA Calculation
+          ├── Long SMA Calculation
+          ├── Current Price
+          ├── Period High/Low
+          └── Daily % Change
+          │
+          ▼
+    Trend Analysis
+          │
+          ├── Short SMA > Long SMA → Bullish
+          └── Short SMA ≤ Long SMA → Bearish
+          │
+          ▼
+    Streamlit Dashboard
+          │
+          ├── Key Metrics
+          ├── Interactive Chart
+          └── Historical Data Table
 ```
 
-### Forecasting Process
+### Moving Average Calculation
 
-1. Retrieve approximately **2 years of historical price data**.
-2. Convert USD prices to INR.
-3. Prepare the data in Prophet's `ds` and `y` format.
-4. Train a Prophet model.
-5. Generate future dates according to the selected forecast horizon.
-6. Predict future prices.
-7. Display predicted prices together with lower and upper bounds.
+The dashboard calculates Simple Moving Averages using Pandas rolling windows:
+
+```text
+SMA = Average of closing prices over N days
+```
+
+For example, with a 20-day SMA:
+
+```text
+SMA_20 = Mean of the previous 20 closing prices
+```
+
+The relationship between the two moving averages is then used as a simple trend indicator:
+
+```text
+Short SMA > Long SMA  → Bullish
+Short SMA ≤ Long SMA  → Bearish
+```
 
 ---
 
 ## Project Structure
 
 ```text
-CryptoPulse-AI/
+crypto-market-dashboard/
 │
 ├── app.py
+├── requirements.txt
 ├── README.md
-└── requirements.txt
+└── .gitignore
 ```
 
-### `app.py`
-
-Contains the complete Streamlit application including:
-
-* Dashboard UI
-* Market data retrieval
-* USD/INR conversion
-* Sentiment analysis
-* SMA calculation
-* Buy/Sell/Hold logic
-* Prophet forecasting
-* Plotly visualizations
-
-### `requirements.txt`
-
-Contains the Python dependencies required to run the application.
-
-Example:
-
-```text
-streamlit
-yfinance
-prophet
-pandas
-plotly
-textblob
-```
+The main application logic is contained in `app.py`.
 
 ---
 
@@ -184,8 +130,8 @@ textblob
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/CryptoPulse-AI.git
-cd CryptoPulse-AI
+git clone https://github.com/<your-username>/crypto-market-dashboard.git
+cd crypto-market-dashboard
 ```
 
 ### 2. Create a virtual environment
@@ -194,15 +140,13 @@ cd CryptoPulse-AI
 python -m venv venv
 ```
 
-Activate it:
-
-**Windows:**
+Activate it on Windows:
 
 ```bash
 venv\Scripts\activate
 ```
 
-**Linux/macOS:**
+On macOS/Linux:
 
 ```bash
 source venv/bin/activate
@@ -214,237 +158,234 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+The `requirements.txt` file should contain:
+
+```text
+streamlit
+yfinance
+pandas
+plotly
+```
+
 ### 4. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-The dashboard will open in your browser.
+The dashboard will open in the browser.
 
 ---
 
 ## Usage
 
 1. Launch the Streamlit application.
-2. Select a cryptocurrency from the dropdown.
-3. Select the desired forecast horizon from **1–30 days**.
-4. The dashboard displays:
+2. Select a cryptocurrency from the sidebar.
+3. Select the desired historical timeframe.
+4. Adjust the short moving-average window.
+5. Adjust the long moving-average window.
+6. Analyze the displayed:
 
-   * Current price in INR
-   * Sentiment score
-   * Market signal
-   * Fear & Greed Index
-   * Historical and predicted prices
-   * Prediction breakdown
+   * Current price
+   * Daily percentage change
+   * Period high
+   * Period low
+   * Market trend
+7. Use the interactive chart to examine price and moving-average behavior.
+8. Expand the historical data section to inspect recent market data.
 
 ---
 
 ## Example
 
-For example, selecting:
+For example, a user can configure the dashboard as follows:
 
 ```text
-Cryptocurrency: BTC-USD
-Forecast Horizon: 7 days
+Asset:              BTC-USD
+Timeframe:          1y
+Short SMA:          20 days
+Long SMA:           50 days
+Currency:           INR
 ```
 
-The dashboard processes the available Bitcoin data and produces:
+The dashboard then displays:
 
 ```text
-Current Price (INR)
-        │
-        ▼
-20-Day SMA ───────► Trend Analysis
-        │
-        ▼
-News ─────────────► Sentiment Analysis
-        │
-        ▼
-  BUY / HOLD / SELL
-        │
-        ▼
-Prophet Forecast
-        │
-        ▼
-7-Day Price Prediction
+┌─────────────────────────────────────────────────────────┐
+│ Current Price │ 1y High │ 1y Low │ Market Trend         │
+├─────────────────────────────────────────────────────────┤
+│ ₹...          │ ₹...    │ ₹...   │ 🟢 Bullish           │
+└─────────────────────────────────────────────────────────┘
 ```
 
-The forecast table provides:
+The interactive chart shows:
 
-| Date        | Predicted Price | Lower Bound | Upper Bound |
-| ----------- | --------------: | ----------: | ----------: |
-| Future Date |         ₹XX,XXX |     ₹XX,XXX |     ₹XX,XXX |
-| Future Date |         ₹XX,XXX |     ₹XX,XXX |     ₹XX,XXX |
+* Cryptocurrency closing price
+* 20-day SMA
+* 50-day SMA
 
-The actual values depend on the latest market data when the application is executed.
+This allows the user to visually compare short-term and long-term price trends.
 
 ---
 
 ## Design Decisions
 
-### INR as the Display Currency
+### 1. Streamlit for the UI
 
-The application converts USD-based cryptocurrency prices into INR so that the dashboard is more useful for users viewing prices in Indian currency.
+Streamlit was selected because it allows a Python-based data analysis application to be converted into an interactive web dashboard without requiring a separate frontend framework.
 
-### 20-Day SMA
+### 2. yfinance for market data
 
-A 20-day Simple Moving Average was selected as a relatively simple trend indicator.
+`yfinance` provides a straightforward interface for retrieving historical cryptocurrency and currency-market data from Yahoo Finance.
 
-The current price is compared against the SMA to determine whether the price is currently above or below its recent average.
+### 3. Pandas for calculations
 
-### Sentiment-Based Signal
+Pandas provides efficient data manipulation and built-in rolling-window functionality, making it suitable for calculating moving averages.
 
-The application combines two independent signals:
+### 4. Plotly for visualization
 
-* Price trend relative to the 20-day SMA
-* News sentiment
+Plotly was chosen instead of static plotting because users can interact with the chart through zooming, panning, and hover information.
 
-The logic is intentionally simple:
+### 5. INR conversion
 
-```text
-Price > SMA + Positive Sentiment
-        → STRONG BUY
+Since cryptocurrency prices returned by the selected Yahoo Finance tickers are denominated in USD, the dashboard converts prices to INR using the USD/INR exchange rate.
 
-Price < SMA + Negative Sentiment
-        → STRONG SELL
+### 6. Caching
 
-Otherwise
-        → HOLD
-```
-
-### Prophet for Forecasting
-
-Prophet was chosen because it provides a relatively straightforward approach to time-series forecasting and produces both predicted values and uncertainty bounds.
-
-### Streamlit
-
-Streamlit allows the entire project to be implemented in Python while providing an interactive web interface without requiring a separate frontend framework.
+Streamlit's `st.cache_data` is used for market-data and exchange-rate functions. This reduces unnecessary API requests when users interact with dashboard controls.
 
 ---
 
 ## Challenges & Solutions
 
-### 1. USD to INR Conversion
+### Challenge 1: Handling Yahoo Finance DataFrames
 
-Cryptocurrency data from Yahoo Finance is retrieved in USD.
-
-**Solution:**
-The application separately retrieves the USD/INR exchange rate and multiplies the cryptocurrency price columns by the conversion rate.
-
-### 2. Missing Market Data
-
-External market data may occasionally be unavailable.
+Depending on the returned data structure, `yfinance` can return columns as a Pandas MultiIndex.
 
 **Solution:**
-The application checks whether the downloaded dataset is empty before continuing and displays an error message when data cannot be retrieved.
 
-### 3. Different DataFrame Structures
+The application checks for MultiIndex columns and flattens them before processing:
 
-`yfinance` data can sometimes contain MultiIndex columns.
+```python
+if isinstance(df.columns, pd.MultiIndex):
+    df.columns = df.columns.get_level_values(0)
+```
 
-**Solution:**
-The application checks for MultiIndex columns and simplifies them before processing the data.
+### Challenge 2: Currency Conversion
 
-### 4. News Availability
-
-News data may be unavailable or contain no usable titles.
-
-**Solution:**
-The sentiment calculation falls back to a neutral sentiment score when news is unavailable.
-
-### 5. Forecast Data Preparation
-
-Prophet expects columns named `ds` and `y`.
+Cryptocurrency prices are retrieved in USD while the dashboard is designed to display prices in INR.
 
 **Solution:**
-The historical `Date` and `Close` columns are renamed before training the model.
+
+The application retrieves the USD/INR exchange rate separately and multiplies the relevant price columns by the exchange rate.
+
+### Challenge 3: Reducing Repeated API Calls
+
+Repeatedly downloading market data whenever a Streamlit widget changes can unnecessarily increase network requests.
+
+**Solution:**
+
+The `@st.cache_data(ttl=3600)` decorator caches retrieved data for one hour.
+
+### Challenge 4: Different SMA Window Sizes
+
+Users can choose different short- and long-term windows.
+
+**Solution:**
+
+Pandas' `rolling()` functionality dynamically calculates the moving averages based on the selected window sizes.
+
+### Challenge 5: Missing Market Data
+
+External APIs can occasionally fail or return empty datasets.
+
+**Solution:**
+
+The application checks whether the returned DataFrame is empty and stops the dashboard with an error message when data cannot be loaded.
 
 ---
 
 ## Testing & Benchmarking
 
-The application can be tested using different cryptocurrencies and forecast horizons.
+The dashboard was tested across different combinations of:
+
+* Cryptocurrency selections
+* Timeframes
+* Short SMA windows
+* Long SMA windows
 
 ### Functional Testing
 
-Test cases include:
+The following functionality was verified:
 
-* Selecting each supported cryptocurrency
-* Selecting different forecast horizons
-* Verifying INR conversion
-* Checking sentiment calculation
-* Checking SMA calculation
-* Verifying Buy/Hold/Sell signal generation
-* Verifying Prophet forecast generation
-* Checking the prediction breakdown table
+```text
+✓ Cryptocurrency selection
+✓ Timeframe selection
+✓ SMA window controls
+✓ Historical data retrieval
+✓ USD → INR conversion
+✓ SMA calculations
+✓ High/low calculations
+✓ Daily percentage change
+✓ Bullish/bearish trend calculation
+✓ Interactive Plotly chart
+✓ Historical data table
+```
 
-### Example Test Matrix
+### Performance Considerations
 
-| Test               | Expected Result             |
-| ------------------ | --------------------------- |
-| Select BTC         | BTC data displayed          |
-| Select ETH         | ETH data displayed          |
-| Select DOGE        | DOGE data displayed         |
-| Select XRP         | XRP data displayed          |
-| Forecast = 1 day   | 1-day prediction generated  |
-| Forecast = 30 days | 30-day prediction generated |
-| No news available  | Neutral sentiment           |
-| No market data     | Error message displayed     |
+Market data and exchange-rate requests are cached for one hour:
 
-### Benchmarking
+```python
+@st.cache_data(ttl=3600)
+```
 
-The application uses Streamlit caching for frequently retrieved data such as the USD/INR exchange rate and historical market data.
+This prevents the application from repeatedly downloading the same data during normal user interaction.
 
-This reduces unnecessary external API requests during repeated interactions.
+The dashboard is primarily designed for **interactive market analysis rather than high-frequency trading**, since the underlying data retrieval and caching strategy is not intended for real-time tick-level processing.
 
 ---
 
 ## Future Improvements
 
-* Add more cryptocurrencies
-* Add additional technical indicators such as:
+Potential improvements include:
 
+* 🤖 Add cryptocurrency price forecasting using Prophet or machine-learning models
+* 📰 Integrate cryptocurrency news and sentiment analysis
+* 📊 Add additional technical indicators such as:
+
+  * EMA
   * RSI
   * MACD
   * Bollinger Bands
-* Improve sentiment analysis using a finance-specific NLP model
-* Combine multiple forecasting models
-* Add historical forecast accuracy metrics
-* Add model performance comparison
-* Add portfolio tracking
-* Add price alerts
-* Add more advanced risk analysis
-* Improve error handling for API/network failures
-* Deploy the application online
-* Store historical predictions and compare them against actual prices
+*  Add configurable price alerts
+*  Add support for multiple display currencies
+*  Add volume analysis
+*  Add more granular time intervals
+*  Allow users to download processed historical data as CSV
+*  Add portfolio tracking
+*  Add machine-learning-based trend classification
+*  Deploy the application using Streamlit Community Cloud
+*  Add automated unit tests for data processing and calculations
 
 ---
 
 ## What I Learned
 
-Through this project, I learned how to:
+Through this project, I learned how to build an end-to-end data analytics application using Python.
 
-* Retrieve financial data using APIs
-* Process time-series data using Pandas
-* Convert and normalize financial data
-* Perform basic NLP-based sentiment analysis
-* Calculate technical indicators such as SMA
-* Build time-series forecasting models using Prophet
-* Create interactive dashboards using Streamlit
-* Create interactive visualizations using Plotly
-* Combine multiple data-processing techniques into a single application
-* Handle missing data and external API failures
-* Design a complete data-driven Python application
+Key takeaways include:
 
----
+* Working with external financial APIs using `yfinance`
+* Processing time-series data using Pandas
+* Calculating moving averages using rolling windows
+* Handling different DataFrame structures
+* Performing currency conversion on financial datasets
+* Building interactive dashboards using Streamlit
+* Creating interactive financial charts using Plotly
+* Using caching to reduce repeated API requests
+* Designing user-configurable analytical dashboards
+* Handling missing or unavailable external data
+* Structuring a Python project for deployment and GitHub documentation
 
-## Disclaimer
-
-CryptoPulse AI is an **educational project** designed to demonstrate data analysis, sentiment analysis, visualization, and time-series forecasting.
-
-Cryptocurrency markets are highly volatile, and the generated **Buy, Hold, and Sell signals should not be treated as financial advice or guaranteed predictions.**
-
-
-
-
+Overall, this project helped bridge the gap between **Python data analysis, financial data processing, visualization, and interactive web application development**.
