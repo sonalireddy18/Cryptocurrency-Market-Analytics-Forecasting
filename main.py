@@ -1,11 +1,19 @@
 import streamlit as st
 import yfinance as yf
-<<<<<<< HEAD
 import pandas as pd
 import plotly.graph_objects as go
 
 # ---------------- 1. PAGE SETUP ----------------
 st.set_page_config(page_title="Crypto Analytics Dashboard", layout="wide")
+st.markdown("""
+<style>
+    div[data-testid="stMetricValue"] {
+        font-size: 1.5rem !important;
+        white-space: normal !important;
+        overflow: visible !important;
+    }
+</style>
+""", unsafe_allow_html=True)
 st.title(" Crypto Market Analytics & Moving Average Dashboard")
 
 # ---------------- 2. USER CONTROLS ----------------
@@ -67,9 +75,9 @@ c3.metric(f"{timeframe} Low", f"₹{lowest_price:,.2f}")
 last_short = df["SMA_Short"].iloc[-1]
 last_long = df["SMA_Long"].iloc[-1]
 if last_short > last_long:
-    c4.metric("Market Trend", "🟢 Bullish (Upward)")
+    c4.metric("Market Trend", "🟢 Bullish ")
 else:
-    c4.metric("Market Trend", "🔴 Bearish (Downward)")
+    c4.metric("Market Trend", "🔴 Bearish ")
 
 st.markdown("---")
 
