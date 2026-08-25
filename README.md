@@ -10,6 +10,10 @@ Users can select different cryptocurrencies, timeframes, and moving-average wind
 
 ---
 
+![Crypto Dashboard Preview](screenshots/dashboard.png)
+![Statistics Preview](screenshots/analysis.png)
+
+---
 ## Features
 
 * 📈 Interactive cryptocurrency price charts
