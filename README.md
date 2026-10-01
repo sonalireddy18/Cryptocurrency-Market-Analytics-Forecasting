@@ -350,30 +350,6 @@ The dashboard is primarily designed for **interactive market analysis rather tha
 
 ---
 
-## Future Improvements
-
-Potential improvements include:
-
-* 🤖 Add cryptocurrency price forecasting using Prophet or machine-learning models
-* 📰 Integrate cryptocurrency news and sentiment analysis
-* 📊 Add additional technical indicators such as:
-
-  * EMA
-  * RSI
-  * MACD
-  * Bollinger Bands
-*  Add configurable price alerts
-*  Add support for multiple display currencies
-*  Add volume analysis
-*  Add more granular time intervals
-*  Allow users to download processed historical data as CSV
-*  Add portfolio tracking
-*  Add machine-learning-based trend classification
-*  Deploy the application using Streamlit Community Cloud
-*  Add automated unit tests for data processing and calculations
-
----
-
 ## What I Learned
 
 Through this project, I learned how to build an end-to-end data analytics application using Python.
