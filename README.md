@@ -1,4 +1,4 @@
-# 📊 Crypto Market Analytics & Moving Average Dashboard
+# Crypto Market Analytics & Moving Average Dashboard
 
 ## Overview
 
@@ -16,8 +16,8 @@ Users can select different cryptocurrencies, timeframes, and moving-average wind
 ---
 ## Features
 
-* 📈 Interactive cryptocurrency price charts
-* 🪙 Supports multiple cryptocurrencies:
+* Interactive cryptocurrency price charts
+* Supports multiple cryptocurrencies:
 
   * Bitcoin (BTC)
   * Ethereum (ETH)
@@ -32,7 +32,7 @@ Users can select different cryptocurrencies, timeframes, and moving-average wind
 *  Daily percentage price change
 *  Interactive Plotly charts with hover information
 *  Expandable historical data table
-* ⚡ Cached data fetching for improved performance
+*  Cached data fetching for improved performance
 *  Sidebar controls for asset, timeframe, and SMA configuration
 
 ---
