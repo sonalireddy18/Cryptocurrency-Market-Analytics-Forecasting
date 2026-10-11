@@ -1,4 +1,4 @@
-# 📊 Crypto Market Analytics & Moving Average Dashboard
+# Crypto Market Analytics & Moving Average Dashboard
 
 ## Overview
 
@@ -16,8 +16,8 @@ Users can select different cryptocurrencies, timeframes, and moving-average wind
 ---
 ## Features
 
-* 📈 Interactive cryptocurrency price charts
-* 🪙 Supports multiple cryptocurrencies:
+* Interactive cryptocurrency price charts
+* Supports multiple cryptocurrencies:
 
   * Bitcoin (BTC)
   * Ethereum (ETH)
@@ -32,7 +32,7 @@ Users can select different cryptocurrencies, timeframes, and moving-average wind
 *  Daily percentage price change
 *  Interactive Plotly charts with hover information
 *  Expandable historical data table
-* ⚡ Cached data fetching for improved performance
+*  Cached data fetching for improved performance
 *  Sidebar controls for asset, timeframe, and SMA configuration
 
 ---
@@ -347,30 +347,6 @@ Market data and exchange-rate requests are cached for one hour:
 This prevents the application from repeatedly downloading the same data during normal user interaction.
 
 The dashboard is primarily designed for **interactive market analysis rather than high-frequency trading**, since the underlying data retrieval and caching strategy is not intended for real-time tick-level processing.
-
----
-
-## Future Improvements
-
-Potential improvements include:
-
-* 🤖 Add cryptocurrency price forecasting using Prophet or machine-learning models
-* 📰 Integrate cryptocurrency news and sentiment analysis
-* 📊 Add additional technical indicators such as:
-
-  * EMA
-  * RSI
-  * MACD
-  * Bollinger Bands
-*  Add configurable price alerts
-*  Add support for multiple display currencies
-*  Add volume analysis
-*  Add more granular time intervals
-*  Allow users to download processed historical data as CSV
-*  Add portfolio tracking
-*  Add machine-learning-based trend classification
-*  Deploy the application using Streamlit Community Cloud
-*  Add automated unit tests for data processing and calculations
 
 ---
 
